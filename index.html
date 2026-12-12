@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Горки — жемчужина Могилёвщины</title>
+    <style>
+        /* ===== ОБЩИЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            background: #f5f1e8;
+            color: #2c2c2c;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 58, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        nav .logo {
+            color: #d4af37;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-family: 'Georgia', serif;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: #f5f1e8;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav ul li a:hover::after {
+            width: 80%;
+        }
+
+        /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+        header {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(26, 58, 42, 0.85), rgba(45, 90, 60, 0.85)),
+                        url('gorki-main.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.4));
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        header h1 {
+            font-size: clamp(48px, 8vw, 96px);
+            font-family: 'Georgia', serif;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+            animation: fadeInDown 1.2s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        header p.subtitle {
+            font-size: clamp(16px, 2vw, 24px);
+            font-style: italic;
+            color: #d4af37;
+            letter-spacing: 3px;
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+            position: relative;
+            z-index: 2;
+        }
+
+        header .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            font-size: 14px;
+            color: #d4af37;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 {
+            font-size: clamp(32px, 4vw, 48px);
+            color: #1a3a2a;
+            font-family: 'Georgia', serif;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, #1a3a2a);
+            margin-top: 12px;
+            border-radius: 2px;
+        }
+
+        section .lead {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* ===== ИСТОРИЯ ===== */
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .history-text p {
+            margin-bottom: 18px;
+            font-size: 17px;
+            text-align: justify;
+        }
+
+        .history-text p:first-letter {
+            font-size: 54px;
+            float: left;
+            line-height: 1;
+            margin: 5px 12px 0 0;
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+        }
+
+        .history-text strong {
+            color: #1a3a2a;
+        }
+
+        .history-text em {
+            color: #8b6914;
+            font-style: italic;
+        }
+
+        .history-text mark {
+            background: linear-gradient(transparent 60%, #ffe680 60%);
+            padding: 0 4px;
+        }
+
+        .history-img {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .history-img:hover {
+            transform: scale(1.03) rotate(-1deg);
+        }
+
+        .history-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ===== ДОСТОПРИМЕЧАТЕЛЬНОСТИ ===== */
+        .attractions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(26, 58, 42, 0.25);
+        }
+
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.15);
+        }
+
+        .card-img::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(26,58,42,0.6));
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body h3 {
+            color: #1a3a2a;
+            font-family: 'Georgia', serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .card-body p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* ===== СИМВОЛЫ ГОРОДА ===== */
+        .symbols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .symbol-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border-top: 5px solid #d4af37;
+        }
+
+        .symbol-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(26, 58, 42, 0.2);
+        }
+
+        .symbol-card .symbol-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .symbol-card h3 {
+            color: #1a3a2a;
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .symbol-card p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* ===== КАРТА ===== */
+        .map-container {
+            margin-top: 30px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease;
+        }
+
+        .map-container:hover {
+            transform: scale(1.01);
+        }
+
+        .map-container img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ===== НОВОСТИ ===== */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .news-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            transition: all 0.4s ease;
+            border-left: 4px solid #d4af37;
+            position: relative;
+        }
+
+        .news-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 15px 40px rgba(26, 58, 42, 0.15);
+            border-left-color: #1a3a2a;
+        }
+
+        .news-item .date {
+            display: inline-block;
+            background: #1a3a2a;
+            color: #d4af37;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .news-item h3 {
+            color: #1a3a2a;
+            font-family: 'Georgia', serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .news-item p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* ===== ГОРОД СЕЙЧАС ===== */
+        .now-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #1a3a2a, #2d5a3c);
+            color: #fff;
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.15), transparent 70%);
+            transition: all 0.6s ease;
+        }
+
+        .stat-card:hover::before {
+            top: -30%;
+            right: -30%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(26, 58, 42, 0.3);
+        }
+
+        .stat-card .number {
+            font-size: 42px;
+            font-weight: bold;
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .label {
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== ИНТЕРЕСНЫЕ ФАКТЫ ===== */
+        .facts {
+            background: linear-gradient(135deg, #1a3a2a, #2d5a3c);
+            border-radius: 20px;
+            padding: 60px 40px;
+            color: #fff;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .facts::before {
+            content: '🌿';
+            position: absolute;
+            top: -40px;
+            right: -20px;
+            font-size: 200px;
+            opacity: 0.05;
+        }
+
+        .facts h3 {
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .facts ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .facts ul li {
+            padding: 18px 20px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            border-left: 3px solid #d4af37;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .facts ul li:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateX(5px);
+        }
+
+        /* ===== ССЫЛКИ ===== */
+        .links {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .links a {
+            display: inline-block;
+            margin: 10px;
+            padding: 14px 30px;
+            background: #1a3a2a;
+            color: #d4af37;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 2px solid #1a3a2a;
+        }
+
+        .links a:hover {
+            background: #d4af37;
+            color: #1a3a2a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            background: #0f2419;
+            color: #a8b5ad;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #d4af37;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 768px) {
+            nav {
+                padding: 12px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                gap: 12px;
+                justify-content: center;
+            }
+
+            nav ul li a {
+                font-size: 13px;
+                padding: 5px 8px;
+            }
+
+            section {
+                padding: 70px 20px;
+            }
+
+            .history-grid,
+            .symbols {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                letter-spacing: 3px;
+            }
+        }
+
+        /* ===== ПЛАВНОЕ ПОЯВЛЕНИЕ ===== */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== НАВИГАЦИЯ ===== -->
+    <nav>
+        <div class="logo">ГОРКИ</div>
+        <ul>
+            <li><a href="#history">История</a></li>
+            <li><a href="#attractions">Достопримечательности</a></li>
+            <li><a href="#symbols">Символы</a></li>
+            <li><a href="#map">Карта</a></li>
+            <li><a href="#news">Новости</a></li>
+            <li><a href="#now">Город сейчас</a></li>
+            <li><a href="#facts">Факты</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+    <header>
+        <h1>Горки</h1>
+        <p class="subtitle">Жемчужина Могилёвской области</p>
+        <div class="scroll-hint">▼ ПРОКРУТИ ВНИЗ ▼</div>
+    </header>
+
+    <!-- ===== ИСТОРИЯ ===== -->
+    <section id="history">
+        <h2>История города</h2>
+        <p class="lead">Маленький город с большой историей</p>
+
+        <div class="history-grid">
+            <div class="history-text">
+                <p>
+                    <strong>Горки</strong> — город в Могилёвской области Республики Беларусь,
+                    административный центр Горецкого района. Первое упоминание о поселении
+                    относится к <mark>XVI веку</mark>, когда эти земли входили в состав
+                    Великого княжества Литовского.
+                </p>
+                <p>
+                    Своё название город получил от <em>характерного холмистого рельефа</em> —
+                    «горок», на которых он расположен. В разные исторические периоды Горки
+                    принадлежали знаменитым магнатским родам: <strong>Сапегам</strong>,
+                    <strong>Друцким-Любецким</strong> и другим.
+                </p>
+                <p>
+                    Особую роль в судьбе города сыграло открытие в <mark>1840 году</mark>
+                    Горы-Горецкой земледельческой школы — первого в Российской империи
+                    высшего сельскохозяйственного учебного заведения. Сегодня это
+                    <strong>Белорусская государственная сельскохозяйственная академия</strong> —
+                    старейший аграрный вуз страны.
+                </p>
+                <p>
+                    Горки — это <em>город студентов, науки и традиций</em>, где история
+                    гармонично переплетается с современностью.
+                </p>
+            </div>
+            <div class="history-img">
+                <img src="main.jpg" alt="Горецкий герб" title="Исторический центр Горок">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ДОСТОПРИМЕЧАТЕЛЬНОСТИ ===== -->
+    <section id="attractions">
+        <h2>Достопримечательности</h2>
+        <p class="lead">Места, которые стоит увидеть каждому</p>
+
+        <div class="attractions">
+            <div class="card">
+                <div class="card-img">
+                    <img src="academy.jpg" alt="Белорусская государственная сельскохозяйственная академия" title="БГСХА">
+                </div>
+                <div class="card-body">
+                    <h3>БГСХА</h3>
+                    <p>Старейший аграрный вуз Беларуси, основанный в 1840 году. Главный корпус — настоящий архитектурный памятник.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="park.jpg" alt="Городской парк" title="Городской парк">
+                </div>
+                <div class="card-body">
+                    <h3>Городской парк</h3>
+                    <p>Живописный парк с вековыми деревьями, аллеями и прудом — любимое место отдыха горожан.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="church.jfif" alt="Церковь" title="Храм">
+                </div>
+                <div class="card-body">
+                    <h3>Храмы и церкви</h3>
+                    <p>Действующие православные храмы, сохранившие атмосферу ушедших эпох.</p>
+                </div>
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- ===== СИМВОЛЫ ГОРОДА ===== -->
+    <section id="symbols">
+        <h2>Символы города</h2>
+        <p class="lead">Герб и флаг — визитная карточка Горок</p>
+
+        <div class="symbols">
+            <div class="symbol-card">
+                    <img src="gerb.webp">
+                <h3>Герб</h3>
+                <p>
+                    Герб Горок отражает аграрную историю города и его связь с землёй.
+                    В основе — традиционные геральдические элементы, символизирующие
+                    плодородие и трудолюбие жителей.
+                </p>
+            </div>
+
+            <div class="symbol-card">
+                    <img src="flag.jpg">
+                <h3>Флаг</h3>
+                <p>
+                    Флаг города выполнен в традиционных цветах, повторяющих палитру
+                    герба. Он символизирует единство жителей, их любовь к родной земле
+                    и уважение к истории.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== КАРТА ===== -->
+    <section id="map">
+        <h2>Расположение на карте</h2>
+        <p class="lead">Где находятся Горки</p>
+
+        <div class="map-container">
+            <img src="map.png" alt="Карта расположения Горок" title="Горки на карте Беларуси">
+        </div>
+    </section>
+
+    <!-- ===== НОВОСТИ ===== -->
+    <section id="news">
+        <h2>Новости города</h2>
+        <p class="lead">Что происходит в Горках сегодня</p>
+
+        <div class="news-grid">
+            <div class="news-item">
+                <span class="date">НОЯБРЬ 2024</span>
+                <h3>День академии</h3>
+                <p>БГСХА отметила очередную годовщину со дня основания. Прошли торжественные мероприятия, концерты и научные конференции.</p>
+            </div>
+
+            <div class="news-item">
+                <span class="date">ОКТЯБРЬ 2024</span>
+                <h3>Благоустройство парка</h3>
+                <p>В городском парке завершён очередной этап реконструкции: обновлены аллеи, установлены новые скамейки и освещение.</p>
+            </div>
+
+            <div class="news-item">
+                <span class="date">СЕНТЯБРЬ 2024</span>
+                <h3>Сельхозвыставка</h3>
+                <p>В Горках прошла традиционная выставка достижений сельского хозяйства региона. Фермеры представили свою продукцию.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ГОРОД СЕЙЧАС ===== -->
+    <section id="now">
+        <h2>Город сейчас</h2>
+        <p class="lead">Экономика, услуги, предприятия</p>
+
+        <div class="now-grid">
+            <div class="stat-card">
+                <span class="number">~30</span>
+                <span class="label">тысяч жителей</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">1840</span>
+                <span class="label">год основания БГСХА</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">100+</span>
+                <span class="label">предприятий и организаций</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">2</span>
+                <span class="label">вуза и колледжа</span>
+            </div>
+        </div>
+
+        <div class="history-text" style="margin-top: 40px;">
+            <p>
+                Сегодня Горки — это <strong>крупный образовательный и аграрный центр</strong>
+                Могилёвской области. Основу экономики составляют:
+            </p>
+            <ul style="margin-left: 25px; margin-top: 15px; line-height: 2;">
+                <li><strong>Сельское хозяйство</strong> — растениеводство, животноводство, переработка продукции.</li>
+                <li><strong>Образование и наука</strong> — БГСХА, колледжи, научно-исследовательские учреждения.</li>
+                <li><strong>Пищевая промышленность</strong> — предприятия по переработке молока, мяса, зерна.</li>
+                <li><strong>Торговля и услуги</strong> — магазины, кафе, бытовое обслуживание.</li>
+                <li><strong>Транспорт</strong> — автобусное сообщение с Могилёвом, Минском и другими городами.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===== ИНТЕРЕСНЫЕ ФАКТЫ ===== -->
+    <section id="facts">
+        <h2>Интересные факты</h2>
+        <p class="lead">Несколько любопытных деталей о Горках</p>
+
+        <div class="facts">
+            <h3>🌿 А вы знали, что...</h3>
+            <ul>
+                <li>Горки — родина первого в Российской империи высшего сельскохозяйственного учебного заведения.</li>
+                <li>Название города происходит от холмистого рельефа местности.</li>
+                <li>Здесь бывал и работал известный учёный-почвовед Василий Докучаев.</li>
+                <li>Горки входят в число старейших городов Могилёвщины.</li>
+                <li>В городе сохранились здания XIX века, представляющие архитектурную ценность.</li>
+                <li>Горки — один из немногих городов Беларуси, где есть собственный «студенческий городок».</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===== ССЫЛКИ ===== -->
+    <section>
+        <h2>Полезные ссылки</h2>
+        <div class="links">
+            <a href="https://ru.wikipedia.org/wiki/Горки_(Могилёвская_область)" target="_blank" title="Горки в Википедии">
+                📖 Википедия о Горках
+            </a>
+            <a href="https://baa.by" target="_blank" title="Сайт БГСХА">
+                🎓 Сайт БГСХА
+            </a>
+            <a href="https://www.google.com/maps?q=Горки+Могилёвская+область" target="_blank" title="Горки на Google Maps">
+                🗺️ Горки на Google Maps
+            </a>
+            <a href="#history" target="_self" title="Вернуться к истории">
+                ⬆️ Наверх
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer>
+        <p>
+            © 2024 <span>Горки</span> — жемчужина Могилёвщины. 
+            Лабораторная работа по HTML.
+        </p>
+        <p style="margin-top: 10px; font-size: 12px;">
+            Сделано с любовью к родному городу
+        </p>
+    </footer>
+
+    <!-- ===== JS ДЛЯ АНИМАЦИЙ ===== -->
+    <script>
+        // Плавное появление секций при прокрутке
+        const sections = document.querySelectorAll('section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Эффект навигации при прокрутке
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.padding = '10px 40px';
+                nav.style.background = 'rgba(26, 58, 42, 0.98)';
+            } else {
+                nav.style.padding = '15px 40px';
+                nav.style.background = 'rgba(26, 58, 42, 0.95)';
+            }
+        });
+
+        // Плавная прокрутка для старых браузеров
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
